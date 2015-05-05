@@ -11,10 +11,12 @@ Change the corresponding value for the `<meta-data android:name="io.onebeacon.ap
 
 ## Initialize the library
 If you plan to use the cloud functionality for real-time beacon meta-data updates you need to initialize the library when your application starts, providing a context (e.g. the current Application, Activity or Service instance):
+
 	OneBeacon.init(this);
 
 ## Using a beacon monitor
 You can create a beacon monitor like this:
+
 	private Monitor mBeaconsMonitor = null;
 	mBeaconsMonitor = OneBeacon.createMonitor()
 		.setBeaconListener(mBeaconListener)
@@ -22,6 +24,7 @@ You can create a beacon monitor like this:
 		start(context);`
 
 The callbacks might be implemented as such:
+
 	/** All ranged beacons **/
 	private Set<Beacon> mBeacons = new HashSet<>();
 	BeaconListener mBeaconListener = new BeaconListener() { 
@@ -58,6 +61,7 @@ The callbacks might be implemented as such:
 ## Using the beacons
 Each time a beacon is ranged yoour callback will receive a Beacon object. You can look into the properties of this object to get all the beacon details that you need: proximity, type, name, last seen time, estimated distance, etc.
 To get specific properties for a beacon type, cast the object to that type. For example:
+
 	if (beacon.getType() == Beacon.TYPE_APPLE_IBEACON) {
 		Apple_iBeacon iBeacon = (Apple_iBeacon) beacon;
 		int maj = iBeacon.getMajor();
@@ -69,6 +73,7 @@ To get specific properties for a beacon type, cast the object to that type. For 
 This is where the real fun begins! To make your beacons much smarter than some dumb devices that sit around, you can attach real-time data to each one. Using the cloud platform you can add your own data. For the moment this is done using the developer console, but a REST API will be available soon.
 
 To use this functionality in your project, you must add a new listener, this time for the Cloud beacon events:
+
 	OneBeacon.getCloud().addListener(mCloudListener);
 	CloudListener mCloudListener = new CLoudListener() {
 		@Override
@@ -90,6 +95,7 @@ To use this functionality in your project, you must add a new listener, this tim
 So now you will receive a callback each time an AppBeacon was detected. The difference is that an AppBeacon was associated specifically to your project, either by you or automatically, if you chose so in the Beacons settings of your cloud project.
 
 To listen for changes of an AppBeacon data, attach to the root of the beacon's data:
+
 	appBeacon.getData().addListener(new DataRefListener() {
 		@Override
 		public void onValueChanged(DataRef dataRef) {
