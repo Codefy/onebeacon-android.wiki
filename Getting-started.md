@@ -7,6 +7,6 @@ Easiest way to get started is to make a copy of one of the included samples and 
 You will need to create a new application using the OneBeacon cloud console, so you can get your own app identifier. Login into the [developer console](http://onebeacon.io/app/#/) and create a new project. Make sure to go into the Settings to see your app ID and to include the correct Android app package name, and also your package signature hashes (for both the debug and release modes).
 
 ## Update AndroidManifest.xml to include your app ID
-Change the corresponding value for the [code]<meta-data android:name="io.onebeacon.appKey" android:value="@string/beacons_app_id" />[/code] to your own application ID.
+Change the corresponding value for the `<meta-data android:name="io.onebeacon.appKey" android:value="@string/beacons_app_id" />` to your own application ID.
 
 ## 
