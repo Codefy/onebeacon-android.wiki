@@ -20,8 +20,8 @@ You can create a beacon monitor like this:
 	private Monitor mBeaconsMonitor = null;
 	mBeaconsMonitor = OneBeacon.createMonitor()
 		.setBeaconListener(mBeaconListener)
-		setScanListener(mScanListener)
-		start(context);`
+		.setScanListener(mScanListener)
+		.start(context);
 
 The callbacks might be implemented as such:
 
