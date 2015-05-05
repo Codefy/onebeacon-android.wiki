@@ -53,7 +53,7 @@ The callbacks might be implemented as such:
 				// scan started
 			}
 		}
-	}`
+	}
 
 ## Using the beacons
 Each time a beacon is ranged yoour callback will receive a Beacon object. You can look into the properties of this object to get all the beacon details that you need: proximity, type, name, last seen time, estimated distance, etc.
