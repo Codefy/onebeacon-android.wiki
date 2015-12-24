@@ -1,80 +1,29 @@
-# OneBeacon Android SDK
+# OneBeacon Android Cloud SDK
+
+## Do you need this?
+You only need to read this if you plan to attach dynamic data to beacons, namespaced to your Android app package name.
+If you only need basic beacon monitoring in your Android app, please go to the main README of the project.
 
 ## Setup
-Easiest way to get started is to make a copy of one of the included samples and then modify it to your needs. If you have an existing project you can just update your build.gradle to also include the OneBeacon android library, like in the samples.
+Easiest way to get started is to make a copy of the included cloud sample and then modify it to your needs. If you have an existing project you can just update your build.gradle to also include the OneBeacon android library, like in the samples. Make sure you add the local filesystem Maven repo where the library is located!
 
-## Create a new project
+## Create a new cloud project
 You will need to create a new application using the OneBeacon cloud console, so you can get your own app identifier. Login into the [developer console](http://onebeacon.io/app/#/) and create a new project. Make sure to go into the Settings to see your app ID and to include the correct Android app package name, and also your package signature hashes (for both the debug and release modes).
 
 ## Update AndroidManifest.xml to include your app ID
 Change the corresponding value for the `<meta-data android:name="io.onebeacon.appKey" android:value="@string/beacons_app_id" />` to your own application ID.
 
-## Initialize the library
-If you plan to use the cloud functionality for real-time beacon meta-data updates you need to initialize the library when your application starts, providing a context (e.g. the current Application, Activity or Service instance):
-
-	OneBeacon.init(this);
-
-## Using a beacon monitor
-You can create a beacon monitor like this:
-
-	private Monitor mBeaconsMonitor = null;
-	mBeaconsMonitor = OneBeacon.createMonitor()
-		.setBeaconListener(mBeaconListener)
-		.setScanListener(mScanListener)
-		.start(context);
-
-The callbacks might be implemented as such:
-
-	/** All ranged beacons **/
-	private Set<Beacon> mBeacons = new HashSet<>();
-	BeaconListener mBeaconListener = new BeaconListener() { 
-		@Override
-		public void onBeaconEvent(Beacon beacon, int flags) {
-			if (flags == FLAG_REMOVED) {
-				mBeacons.remove(beacon);
-			}
-			else {
-				if (mBeacons.add(beacon)) {
-					// new beacon
-				} else {
-					// updated beacon
-				}
-			}
-		}
-	}
-
-	ScanListener mScanListener = new ScanListener() {
-		@Override
-		public void onScanStateChanged(int i, int i1) {
-			if (ScanState.STATE_STOPPED == scanState) {
-				// scan if off
-				if (0 != (flags & ScanListener.FLAG_BLUETOOTH)) {
-					// Bluetooth was turned off
-				}
-			}
-			else {
-				// scan started
-			}
-		}
-	}
-
-## Using the beacons
-Each time a beacon is ranged yoour callback will receive a Beacon object. You can look into the properties of this object to get all the beacon details that you need: proximity, type, name, last seen time, estimated distance, etc.
-To get specific properties for a beacon type, cast the object to that type. For example:
-
-	if (beacon.getType() == Beacon.TYPE_APPLE_IBEACON) {
-		Apple_iBeacon iBeacon = (Apple_iBeacon) beacon;
-		int maj = iBeacon.getMajor();
-		int min = iBeacon.getMinor();
-		UUID uuid = iBeacon.getPrettyUUID();
-	}
-
-## One step further - real-time beacon meta-data!
-This is where the real fun begins! To make your beacons much smarter than some dumb devices that sit around, you can attach real-time data to each one. Using the cloud platform you can add your own data. For the moment this is done using the developer console, but a REST API will be available soon.
-
-To use this functionality in your project, you must add a new listener, this time for the Cloud beacon events:
+## ## Enable the cloud and listen for AppBeacon events
+When your app is ready to be notified for cloud beacon events, you must attach a listener like this:
 
 	OneBeacon.getCloud().addListener(mCloudListener);
+
+Also, you need to make sure the cloud functionality is enabled, providing a context (e.g. the current Application, Activity or Service instance). You would want to call this after you added a listener, just to make sure you would not miss an event that occurs between the initialization call and the attachment of the above listener.
+
+	OneBeacon.enableCloudServices(this);
+
+An example of how you listener might look like...
+
 	CloudListener mCloudListener = new CLoudListener() {
 		@Override
 		public void onPrepareEvents(AppBeaconEvents appBeaconsEvent) {
@@ -83,7 +32,7 @@ To use this functionality in your project, you must add a new listener, this tim
 
 		@Override
 		public void onAppBeaconEvent(AppBeacon appBeacon, int flags) {
-			if (flags == FLAG_REMOVED) {
+			if (flags == Beacon.Flags.REMOVED) {
 				// signals that this beacon was internally removed, you should do that too
 			}
 			else {
